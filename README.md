@@ -132,10 +132,11 @@ MIT (see `LICENSE`).
 
 ## Development
 
-The rate limiter, the request parser, the menu, the queue and the spell rules are tested with plain Lua 5.4:
+The rate limiter, the request parser, the menu, the queue and the spell rules are tested with plain Lua 5.5 (5.4
+works too):
 
 ```sh
-lua5.4 tests/run.lua
+lua5.5 tests/run.lua
 ```
 
 These tests don't cover `buffbot/init.lua`, which talks to the game, or the window. Try them in the client.
