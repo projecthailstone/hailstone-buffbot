@@ -83,8 +83,8 @@ red), and what the bot is doing: the spell and its target with a cast bar, a mem
 
 1. On Hailstone's login screen, click **Add-ons**, paste `https://github.com/projecthailstone/hailstone-buffbot`,
    press Look, then Install. The card lists what it asks to do, and it gets no more than that. (To install by hand,
-   copy the `buffbot` folder into the `scripts` folder of your Hailstone folder, so that you have
-   `scripts/buffbot/init.lua`.)
+   copy the `buffbot` folder into the `scripts/lua` folder of your Hailstone folder, so that you have
+   `scripts/lua/buffbot/init.lua`. Hailstone 0.7.4 and older use `scripts/buffbot/init.lua`.)
 2. In the game, type `/lua run buffbot`. The window opens and the bot starts **paused**. Check the Spells page, then
    press **Start**.
 3. Hide or show the window with `/buffbot`, or from the EQ menu: **Plugins > Buffbot**.
