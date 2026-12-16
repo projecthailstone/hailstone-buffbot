@@ -17,7 +17,7 @@ CAPS=read,commands,target,actions,move,chat,events,ui # README "For server owner
 RELEASE_REPO=projecthailstone/hailstone-buffbot
 DESCRIPTION="A buff bot: players send a tell, pick from your spells, and it casts them on them or their pet, within the server's chat limit."
 AUTHOR="Project Hailstone"
-MIN_CLIENT=0.5.0-beta # hailstone.close_spell_book, eq.SpellBookMemorize, /noparse, Spawn.Pet, Spell.TargetType
+MIN_CLIENT=0.7.2-beta # the UI files call the client's API as hs, a global since 0.7.2-beta
 
 version=${1:?usage: tools/release.sh <version> [--publish]}
 version=${version#v}
@@ -39,7 +39,7 @@ fi
 
 (cd "$here" && lua5.5 tests/run.lua)
 rm -rf "$out"
-python3 "$client/tools/make_addon.py" --name "$NAME" --kind script --version "$version" --caps "$CAPS" --min-client 0.7.2-beta \
+python3 "$client/tools/make_addon.py" --name "$NAME" --kind script --version "$version" --caps "$CAPS" \
     --dir "$here/buffbot" --author "$AUTHOR" --description "$DESCRIPTION" --min-client "$MIN_CLIENT" \
     --notes "https://github.com/$RELEASE_REPO/releases/tag/$tag" --out "$out"
 "$sign" sign "$key" "$out/hailstone-addon.txt"
