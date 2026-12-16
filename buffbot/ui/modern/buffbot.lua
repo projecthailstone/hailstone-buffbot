@@ -1,5 +1,5 @@
 -- Buffbot's window for the Modern pack. The script (../../init.lua) answers the tells and casts; this shows it and
--- sets it up through the script's functions (eq.Plugin("buffbot"): state, settings, spells, log, preview, set,
+-- sets it up through the script's functions (hs.Plugin("buffbot"): state, settings, spells, log, preview, set,
 -- spell, move, command).
 --   The top: Start / Pause, mana, the tells left this minute (the server's chat limit), and what it is doing now.
 --   Queue:    who waits for what, guild members marked, a cross to take a cast off.
@@ -38,7 +38,7 @@ end
 
 local function icon(x, y, size, s, id, ring, alpha)
   local tex, u0, v0, u1, v1
-  if id and id >= 0 then tex, u0, v0, u1, v1 = eq.SpellIcon(id) end
+  if id and id >= 0 then tex, u0, v0, u1, v1 = hs.SpellIcon(id) end
   T.Icon(x, y, size, s, tex, u0, v0, u1, v1, ring, { radius = 5, alpha = alpha })
 end
 
@@ -54,7 +54,7 @@ local function memorize()
   if memDone.token ~= m.token then memDone.token, memDone.at, memDone.tries = m.token, 0, 0 end
   local now = ui.GetTime()
   if now - memDone.at < 1.0 then return end
-  local bs = eq.SpellBookState()
+  local bs = hs.SpellBookState()
   if not bs or bs.memorizing then return end
   memDone.at = now
   local gem = m.gem - 1                       -- (the book's gems are 0-based)
@@ -66,12 +66,12 @@ local function memorize()
     return
   end
   if cur ~= -1 then
-    eq.SpellGemClick("CSPW_Spell" .. gem, "rightup") -- forget what the spare gem holds
+    hs.SpellGemClick("CSPW_Spell" .. gem, "rightup") -- forget what the spare gem holds
     return
   end
-  for _, e in ipairs(eq.SpellBook() or {}) do
+  for _, e in ipairs(hs.SpellBook() or {}) do
     if e.id == m.id then
-      eq.SpellBookMemorize(e.slot, gem)
+      hs.SpellBookMemorize(e.slot, gem)
       return
     end
   end
@@ -535,8 +535,8 @@ local function body(x, y, w, h, s)
 end
 
 ui.window("Buffbot", function()
-  P = eq.Plugin("buffbot")
-  if not P or not eq.InGame() then return end
+  P = hs.Plugin("buffbot")
+  if not P or not hs.InGame() then return end
   st = P.state() or {}
   st.stats = st.stats or {}
   memorize()
